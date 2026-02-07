@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sản phẩm tiki và lazada</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 1. CẤU TRÚC CHUNG */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f6f8; /* Nền xám nhạt hiện đại */
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* 2. DÀN TRANG (GRID SYSTEM) */
+        .container {
+            display: grid;
+            /* Tự động chia cột thông minh */
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px; /* Khoảng cách giữa các ô */
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 50px;
+        }
+
+        /* 3. THẺ SẢN PHẨM */
+        .product {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e1e4e8; /* Viền mỏng tinh tế */
+            transition: all 0.3s ease;
+            
+            /* Flexbox để căn chỉnh nội dung */
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Hiệu ứng nhấc lên khi di chuột */
+        .product:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-color: #007bff; /* Viền sáng lên khi hover */
+        }
+
+        /* 4. HÌNH ẢNH */
+        .img-box {
+            width: 100%;
+            height: 200px; /* Chiều cao cố định */
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .product img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain; /* Ảnh luôn vừa khung, không bị méo */
+        }
+
+        /* 5. NỘI DUNG CHỮ */
+        .product-content {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Tên sản phẩm */
+        .product h3 {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.5;
+            margin: 0 0 8px 0;
+            height: 42px; /* Cố định chiều cao 2 dòng */
+            
+            /* Cắt chữ thừa bằng dấu ... */
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Nguồn hàng (Thay thế cho cái Tem xấu xí) */
+        .source {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 10px;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        /* Giá tiền */
+        .price {
+            color: #d0021b; /* Màu đỏ nổi bật */
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        /* 6. NÚT BẤM */
+        .btn-buy {
+            margin-top: auto; /* Luôn đẩy nút xuống đáy */
+            display: block;
+            text-align: center;
+            background-color: #f8f9fa;
+            color: #333;
+            text-decoration: none;
+            padding: 10px 0;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: 0.2s;
+            border: 1px solid #ddd;
+        }
+
+        .btn-buy:hover {
+            background-color: #333;
+            color: white;
+            border-color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1> Kho sản phẩm</h1>
+
+    <div class="container">
+        {% for product in products %}
+        <div class="product">
+            
+            <div class="img-box">
+                <img srcset="{{ product.img }}" alt="{{ product.title }}" 
+                     onerror="this.src='https://via.placeholder.com/200?text=No+Image'">
+            </div>
+
+            <div class="product-content">
+                <h3 title="{{ product.title }}">{{ product.title }}</h3>
+                
+                <div class="source">Nguồn: {{ product.source }}</div>
+
+                <div class="price">{{ product.price }}</div>
+                
+                <a href="{{ product.link }}" target="_blank" class="btn-buy">Xem Chi Tiết</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</body>
+
+</html>
